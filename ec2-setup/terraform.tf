@@ -5,12 +5,16 @@ terraform {
       version = "~> 6.0"
     }
   }
+
+  backend "s3"{
+    bucket = "tws-s3bucket"
+    key = "terraform.tfstate"
+    region = "ap-south-1"
+    profile = "aiyaar-tf"
+    dynamodb_table = "tws-dynamodb-table"
+  }
 }
 
-# Configure the AWS Provider
-provider "aws" {
-  profile = "aiyaar-tf"
-  region = "ap-south-1"
-}
+
 
 
